@@ -22,6 +22,9 @@ public class SecurityConfig {
                         .frameOptions(frameOptionsConfig -> frameOptionsConfig.sameOrigin()))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/hello/public").permitAll()
+                        .requestMatchers("/offer/create").hasRole("USER")
+                        .requestMatchers("/offer/delete/**").hasAnyRole("USER", "ADMIN")
+                        .requestMatchers("/hello/private-admin").hasRole("ADMIN")
                         .requestMatchers("/auth/login").permitAll()
                         .requestMatchers("/h2-console/**").permitAll()
                         .requestMatchers("/auth/register").permitAll()
